@@ -1,8 +1,11 @@
-name: Build APK
+name: Build and Release APK
 
 on:
   push:
-    branches: [ "main", "master" ]
+    branches: [ "main" ]
+
+permissions:
+  contents: write
 
 jobs:
   build:
@@ -28,8 +31,8 @@ jobs:
     - name: Build Debug APK
       run: ./gradlew assembleDebug
 
-    - name: Upload APK
-      uses: actions/upload-artifact@v4
+    - name: Create Release
+      uses: softprops/action-gh-release@v1
       with:
-        name: SADDAM-PLAYER-APK
-        path: app/build/outputs/apk/debug/app-debug.apk
+        files: app/build/outputs/apk/debug/app-debug.apk
+        tag_name: v1.0.${{ github.run_number }}
